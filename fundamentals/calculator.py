@@ -1,3 +1,5 @@
+histroy = []
+i = 0
 while True:
     print("\n--- CALCULATOR ---")
 
@@ -27,9 +29,16 @@ while True:
             result = a / b
 
     print(f"Result = {result}")
+    histroy.append(f"{a} {operator} {b} = {result}")
 
-    choice = input("\nContinue? (y/n): ").lower()
+    choice = input("\nContinue? (y/n), for checking the histroy enter h: ").lower()
 
-    if choice != "y":
+    if choice != "y" and choice != "h":
         print("Exiting calculator. Goodbye!")
         break
+    elif choice == "h":
+        print("---Calculation history---")
+        for i in range(len(histroy)):
+            print(histroy[i])
+
+        
