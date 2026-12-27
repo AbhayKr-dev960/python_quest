@@ -1,7 +1,7 @@
 def greet(name): #here name is parameter.
     print(f"Hello {name}")
 
-greet("Nolan") # here we passed Nolan as arguement.
+greet("Nolan") # here Nolan is passed as arguement.
 
 def add(num1, num2):
     print(f"{num1} + {num2} = {num1 + num2}")
