@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    transition: background-color 0.25s, color 0.25s;
+}
+
+header {
+    display: flex;
+    padding: 10px 20px;
+    align-items: center;
+    justify-content: space-between;
+
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    margin-left: auto;
+    margin-right: 12px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+button {
+    background-color: var(--accent);
+    color: #292D24;
+    border: none;
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--accent-hover);
+    font-weight: bold;
+}
+
+/* theme ---> */
+
+:root {
+    color-scheme: light;
+
+    --bg: #FAF8F0;
+    --surface: #FFFFFF;
+    --text: #292D24;
+    --text-muted: #5F6559;
+    --accent: #D9A928;
+    --accent-hover: #C19519;
+    --green: #718568;
+    --border: #EAE5D7;
+    --cardBG: lightCyan;
+
+    --icon-sun: #F4C542;
+    --icon-sun-rays: #B98213;
+    --icon-moon: #647FB5;
+}
+
+/* Dark mode */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #171A16;
+    --surface: #222720;
+    --text: #F2F0E8;
+    --text-muted: #B7BCAF;
+    --accent: #E8BD4A;
+    --accent-hover: #F2CD68;
+    --green: #9BB58B;
+    --border: #383E35;
+    --cardBG: #04313a;
+
+    [data-theme="dark"] {
+        --icon-sun: #FFD966;
+        --icon-sun-rays: #E8BD4A;
+        --icon-moon: #C9D9F5;
+    }
+}
+
+.btnBox {
+    height: 32px;
+    width: 32px;
+    border-radius: 5px;
+    background-color: var(--surface);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.sun {
+    height: 20px;
+    width: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    background-color: var(--icon-sun);
+
+    position: relative;
+}
+
+.sun div {
+    height: 2px;
+    background: var(--icon-sun-rays);
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+
+    transition: width 0.5s, transform 0.5s ease;
+}
+
+.sun .line1 {
+    width: 29px;
+    transform: translate(-50%, -50%);
+
+}
+
+.sun .line2 {
+    width: 29px;
+    transform: translate(-50%, -50%) rotate(90deg);
+
+}
+
+.sun .line3 {
+    width: 28px;
+    transform: translate(-50%, -50%) rotate(45deg);
+
+}
+
+.sun .line4 {
+    width: 28px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+
+}
+
+.sun::after {
+    content: '';
+    height: 20px;
+    width: 20px;
+    background-color: var(--surface);
+    transition: background-color 1s, color 1s;
+    border-radius: 50%;
+
+    position: absolute;
+    top: -100px;
+    right: -100px;
+
+    transition: 0.15s;
+}
+
+.sun.night {
+    background-color: var(--icon-moon);
+    transition: background-color 1s, color 1s;
+}
+
+.sun.night::after {
+    top: -7.8px;
+    right: -7.8px;
+}
+
+.sun.night div {
+    width: 0;
+}
+
+/* sun-moon effect--> */
+.btnBox:hover .line1 {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.btnBox:hover .line2 {
+    transform: translate(-50%, -50%) rotate(135deg);
+}
+
+.btnBox:hover .line3 {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.btnBox:hover .line4 {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+[data-theme="dark"] .btnBox:hover .sun.night {
+    transform: scale(1.15);
+}
